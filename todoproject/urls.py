@@ -17,5 +17,6 @@ Including another URLconf
 from django.urls import path
 from greeting import views
 urlpatterns = [
-  path('', views.greeting)
+  path('', views.index, name='index'),
+  path('result/', views.result, name='result'),
 ]

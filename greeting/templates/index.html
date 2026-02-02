@@ -1,51 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Favorite Color</title>
+    <title>Username Form</title>
 </head>
 <body>
 
-<h2>Enter Your Information</h2>
+<h2>Enter Your Username</h2>
 
-<form id="colorForm" method="POST">
+<form method="GET" action="{% url 'result' %}">
     <label>
-        Name:
-        <input type="text" name="name" required>
+        Username:
+        <input type="text" name="username" required>
     </label>
     <br><br>
-
-    <label>
-        Favorite Color:
-        <input type="text" name="color" required>
-    </label>
-    <br><br>
-
     <button type="submit">Submit</button>
 </form>
 
-<hr>
-
-<div id="result"></div>
-
-<script>
-document.getElementById("colorForm").addEventListener("submit", function (e) {
-    e.preventDefault(); // stop page reload
-
-    const formData = new FormData(this);
-    const name = formData.get("name");
-    const color = formData.get("color");
-
-    let output = `
-        <h2>Result</h2>
-        <p>Hello <strong>${name}</strong>, your favorite color is <strong>${color}</strong>!</p>
-        <h3>Full Submitted Form Data</h3>
-        <pre>${JSON.stringify(Object.fromEntries(formData), null, 2)}</pre>
-    `;
-
-    document.getElementById("result").innerHTML = output;
-});
-</script>
-
 </body>
 </html>
+
